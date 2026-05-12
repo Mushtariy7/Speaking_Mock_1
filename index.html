@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Konuşma Deneme Sınavı - Test 1</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#F6F4FF;
+padding:20px;
+color:#222;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+gap:10px;
+}
+
+.brand-left,
+.brand-right{
+background:white;
+padding:10px 18px;
+border-radius:12px;
+border:1.5px solid #7A1F2A;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+font-size:14px;
+font-weight:bold;
+}
+
+.brand-left{
+text-decoration:none;
+color:#5B3FD8;
+}
+
+.brand-right{
+color:#5B3FD8;
+}
+
+.card{
+background:white;
+padding:28px;
+border-radius:28px;
+box-shadow:0 5px 25px rgba(0,0,0,0.08);
+margin-bottom:20px;
+}
+
+h1{
+text-align:center;
+color:#4C32CC;
+margin-bottom:20px;
+font-size:38px;
+}
+
+.exam-list{
+line-height:2;
+font-size:22px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.intro-text{
+text-align:center;
+font-size:18px;
+line-height:1.8;
+margin-bottom:25px;
+color:#555;
+}
+
+input{
+width:100%;
+padding:16px;
+border-radius:16px;
+border:2px solid #DDD6FE;
+margin-top:14px;
+font-size:17px;
+}
+
+button{
+padding:16px 22px;
+border:none;
+border-radius:18px;
+background:#4C32CC;
+color:white;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.main-btn{
+width:100%;
+margin-top:20px;
+}
+
+.hidden{
+display:none;
+}
+
+.section-tag{
+background:#EEE9FF;
+color:#4C32CC;
+padding:12px 18px;
+border-radius:12px;
+display:inline-block;
+font-weight:bold;
+margin-bottom:25px;
+font-size:18px;
+}
+
+.phase{
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:#4C32CC;
+}
+
+.timer{
+font-size:80px;
+font-weight:bold;
+text-align:center;
+margin:20px 0;
+color:#4C32CC;
+}
+
+.question{
+font-size:32px;
+font-weight:bold;
+text-align:center;
+line-height:1.5;
+margin:35px 0;
+}
+
+.image-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+margin-top:25px;
+}
+
+.image-grid img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:22px;
+}
+
+.topic-image{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:22px;
+margin-top:20px;
+}
+
+.wave{
+display:none;
+justify-content:center;
+align-items:flex-end;
+gap:7px;
+height:70px;
+margin-top:25px;
+}
+
+.wave.active{
+display:flex;
+}
+
+.wave span{
+width:9px;
+height:18px;
+background:#9A88FF;
+border-radius:20px;
+animation:wave 1s infinite ease-in-out;
+}
+
+.wave span:nth-child(2){animation-delay:0.2s;}
+.wave span:nth-child(3){animation-delay:0.4s;}
+.wave span:nth-child(4){animation-delay:0.6s;}
+.wave span:nth-child(5){animation-delay:0.8s;}
+
+@keyframes wave{
+0%{height:18px;}
+50%{height:65px;}
+100%{height:18px;}
+}
+
+.topic-list{
+font-size:24px;
+line-height:2;
+margin-top:25px;
+}
+
+.argument-table{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:25px;
+}
+
+.argument-box{
+background:#F3EEFF;
+padding:22px;
+border-radius:22px;
+}
+
+.argument-box h3{
+color:#4C32CC;
+margin-bottom:15px;
+font-size:24px;
+}
+
+.argument-box ul{
+padding-left:22px;
+line-height:2;
+font-size:18px;
+}
+
+@media(max-width:768px){
+
+.image-grid{
+grid-template-columns:1fr;
+}
+
+.image-grid img,
+.topic-image{
+height:240px;
+}
+
+.timer{
+font-size:60px;
+}
+
+.question{
+font-size:26px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="top-bar">
+
+<a href="https://t.me/Lilya_MG"
+target="_blank"
+class="brand-left">
+
+@Lilya_MG
+
+</a>
+
+<div class="brand-right">
+Mushtariy | Bintu Ma'ruf
+</div>
+
+</div>
+
+<div class="card" id="coverPage">
+
+<h1>Konuşma Deneme Sınavı - Test 1</h1>
+
+<div class="exam-list">
+
+• Bölüm 1.1 — Kişisel Sorular<br>
+• Bölüm 1.2 — Fotoğraf Karşılaştırma<br>
+• Bölüm 2 — 2 Dakikalık Konuşma<br>
+• Bölüm 3 — Argümanlı Konuşma
+
+</div>
+
+<div class="intro-text">
+
+Konuşma sınavı toplam 3 bölümden oluşmaktadır.<br>
+Hazır olduğunuzda “Sınavı Başlat” butonuna tıklayabilirsiniz.
+
+</div>
+
+<input
+type="text"
+id="fullname"
+placeholder="Ad Soyad">
+
+<input
+type="text"
+placeholder="Telegram Kullanıcı Adı veya Telefon Numarası">
+
+<button class="main-btn" onclick="startExam()">
+Sınavı Başlat
+</button>
+
+</div>
+
+<div id="examArea" class="hidden">
+
+<div class="card">
+
+<div class="section-tag" id="sectionTitle"></div>
+
+<div class="phase" id="phaseText">
+Hazırlık Süresi
+</div>
+
+<div class="timer" id="timer">
+00:05
+</div>
+
+<div id="contentArea"></div>
+
+<div class="wave" id="waveAnimation">
+
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const sections = [
+
+{
+type:"question",
+section:"Bölüm 1.1 - Kişisel Sorular",
+question:"Hafta sonları ne yaparsınız?",
+prep:5,
+speak:30
+},
+
+{
+type:"question",
+section:"Bölüm 1.1 - Kişisel Sorular",
+question:"En sevdiğiniz içecek nedir?",
+prep:5,
+speak:30
+},
+
+{
+type:"question",
+section:"Bölüm 1.1 - Kişisel Sorular",
+question:"Erken kalkar mısınız?",
+prep:5,
+speak:30
+},
+
+{
+type:"photos",
+section:"Bölüm 1.2 - Fotoğraf Karşılaştırma",
+
+images:[
+"test1_photo1.png",
+"test1_photo2.png"
+],
+
+questions:[
+
+{
+text:"Bu resimlerde ne görüyorsunuz?",
+prep:10,
+speak:45
+},
+
+{
+text:"Kitap okumanın televizyon izlemeye göre avantajları nelerdir?",
+prep:5,
+speak:30
+},
+
+{
+text:"İnsanların geçmişe göre günümüzde daha az kitap okuduğunu düşünüyor musunuz?",
+prep:5,
+speak:30
+}
+
+]
+
+},
+
+{
+type:"topic",
+section:"Bölüm 2 - 2 Dakikalık Konuşma",
+
+prep:60,
+speak:120,
+
+image:"test1_topic.png",
+
+topics:[
+
+"Zor da olsa dürüst olmak zorunda kaldığınız bir anı anlatın.",
+
+"Karşınızdaki kişi dürüstlüğünüze nasıl tepki verdi?",
+
+"Zorlu durumlarda bile dürüst olmanın neden önemli olduğunu düşünüyorsunuz?"
+
+]
+
+},
+
+{
+type:"argument",
+section:"Bölüm 3 - Argümanlı Konuşma",
+
+prep:60,
+speak:120,
+
+title:"Tüm öğrenciler ikinci bir dil öğrenmelidir.",
+
+pros:[
+
+"Hafıza ve problem çözme gibi bilişsel yetenekleri geliştirir.",
+
+"Küreselleşmiş iş piyasasında kariyer fırsatlarını artırır.",
+
+"Kültürel anlayışı ve küresel iletişim becerilerini geliştirir."
+
+],
+
+cons:[
+
+"Tüm öğrenciler dillere ilgi duymaz veya bu konularda yetenekli değildir.",
+
+"Daha temel konulara zaman ayrılabilir.",
+
+"Çeviri teknolojisi dil öğrenme ihtiyacını azaltır."
+
+]
+
+}
+
+];
+
+let current = 0;
+let currentPhotoQuestion = 0;
+let timerInterval;
+let phase = "prep";
+let timeLeft = 0;
+
+function playBell(){
+
+try{
+
+const ctx =
+new(window.AudioContext || window.webkitAudioContext)();
+
+const osc = ctx.createOscillator();
+
+const gain = ctx.createGain();
+
+osc.connect(gain);
+gain.connect(ctx.destination);
+
+osc.frequency.value = 700;
+gain.gain.value = 0.15;
+
+osc.start();
+osc.stop(ctx.currentTime + 0.18);
+
+}catch(e){}
+
+}
+
+function formatTime(seconds){
+
+let min = Math.floor(seconds / 60);
+let sec = seconds % 60;
+
+min = String(min).padStart(2,'0');
+sec = String(sec).padStart(2,'0');
+
+return `${min}:${sec}`;
+
+}
+
+function updateTimer(){
+
+document.getElementById("timer")
+.innerText = formatTime(timeLeft);
+
+}
+
+function updateWave(){
+
+const wave =
+document.getElementById("waveAnimation");
+
+if(phase === "speak"){
+
+wave.classList.add("active");
+
+}else{
+
+wave.classList.remove("active");
+
+}
+
+}
+
+function startExam(){
+
+const fullname =
+document.getElementById("fullname").value.trim();
+
+if(fullname === ""){
+
+alert("Lütfen ad soyad giriniz.");
+return;
+
+}
+
+current = 0;
+currentPhotoQuestion = 0;
+
+document.getElementById("coverPage")
+.classList.add("hidden");
+
+document.getElementById("examArea")
+.classList.remove("hidden");
+
+loadSection();
+
+}
+
+function loadSection(){
+
+if(current >= sections.length){
+
+finishExam();
+return;
+
+}
+
+const s = sections[current];
+
+document.getElementById("sectionTitle")
+.innerText = s.section;
+
+if(s.type === "photos"){
+
+currentPhotoQuestion = 0;
+loadPhotoQuestion();
+
+}else{
+
+renderSection(s);
+
+}
+
+}
+
+function renderSection(s){
+
+phase = "prep";
+timeLeft = s.prep;
+
+document.getElementById("phaseText")
+.innerText = "Hazırlık Süresi";
+
+const area =
+document.getElementById("contentArea");
+
+if(s.type === "question"){
+
+area.innerHTML = `
+<div class="question">
+${s.question}
+</div>
+`;
+
+}
+
+if(s.type === "topic"){
+
+area.innerHTML = `
+
+<img class="topic-image"
+src="${s.image}">
+
+<div class="topic-list">
+
+• ${s.topics[0]}<br><br>
+• ${s.topics[1]}<br><br>
+• ${s.topics[2]}
+
+</div>
+
+`;
+
+}
+
+if(s.type === "argument"){
+
+area.innerHTML = `
+
+<div class="question">
+${s.title}
+</div>
+
+<div class="argument-table">
+
+<div class="argument-box">
+
+<h3>Lehine</h3>
+
+<ul>
+<li>${s.pros[0]}</li>
+<li>${s.pros[1]}</li>
+<li>${s.pros[2]}</li>
+</ul>
+
+</div>
+
+<div class="argument-box">
+
+<h3>Aleyhine</h3>
+
+<ul>
+<li>${s.cons[0]}</li>
+<li>${s.cons[1]}</li>
+<li>${s.cons[2]}</li>
+</ul>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+updateWave();
+updateTimer();
+
+playBell();
+
+clearInterval(timerInterval);
+
+timerInterval = setInterval(runTimer,1000);
+
+}
+
+function loadPhotoQuestion(){
+
+const s = sections[current];
+const q = s.questions[currentPhotoQuestion];
+
+phase = "prep";
+timeLeft = q.prep;
+
+document.getElementById("phaseText")
+.innerText = "Hazırlık Süresi";
+
+document.getElementById("contentArea")
+.innerHTML = `
+
+<div class="image-grid">
+
+<img src="${s.images[0]}">
+<img src="${s.images[1]}">
+
+</div>
+
+<div class="question">
+${q.text}
+</div>
+
+`;
+
+updateWave();
+updateTimer();
+
+playBell();
+
+clearInterval(timerInterval);
+
+timerInterval = setInterval(runPhotoTimer,1000);
+
+}
+
+function runPhotoTimer(){
+
+timeLeft--;
+
+updateTimer();
+
+const s = sections[current];
+const q = s.questions[currentPhotoQuestion];
+
+if(timeLeft <= 0){
+
+if(phase === "prep"){
+
+phase = "speak";
+timeLeft = q.speak;
+
+document.getElementById("phaseText")
+.innerText = "Cevaplama Süresi";
+
+updateWave();
+updateTimer();
+
+playBell();
+
+}else{
+
+currentPhotoQuestion++;
+
+if(currentPhotoQuestion < s.questions.length){
+
+loadPhotoQuestion();
+
+}else{
+
+current++;
+loadSection();
+
+}
+
+}
+
+}
+
+}
+
+function runTimer(){
+
+timeLeft--;
+
+updateTimer();
+
+const s = sections[current];
+
+if(timeLeft <= 0){
+
+if(phase === "prep"){
+
+phase = "speak";
+timeLeft = s.speak;
+
+document.getElementById("phaseText")
+.innerText = "Cevaplama Süresi";
+
+updateWave();
+updateTimer();
+
+playBell();
+
+}else{
+
+current++;
+loadSection();
+
+}
+
+}
+
+}
+
+function finishExam(){
+
+clearInterval(timerInterval);
+
+document.getElementById("examArea")
+.innerHTML = `
+
+<div class="card">
+
+<h1>Sınav Tamamlandı 🎉</h1>
+
+<p style="text-align:center;
+font-size:20px;
+margin-top:15px;">
+
+Deneme sınavı başarıyla tamamlandı.
+
+</p>
+
+<button class="main-btn"
+onclick="location.reload()">
+
+Tekrar Başlat
+
+</button>
+
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
